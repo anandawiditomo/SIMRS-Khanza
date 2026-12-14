@@ -315,21 +315,24 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
-            
-            File g = new File("file2.css");            
+
+            File g = new File("file2.css");
             BufferedWriter bg = new BufferedWriter(new FileWriter(g));
             bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+                    
+                    ".isi2 td{font: 11px tahoma;height:12px;background: #ffffff;color:#323232;}"+
                     ".isi3 td{border-right: 1px solid #e2e7dd;font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                     ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
             );
             bg.close();
-            
+
             File f;
             BufferedWriter bw;
 
             String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
             switch (pilihan) {
                 case "Laporan 1 (HTML)":
                     f = new File("HarianKlasifikasi.html");
@@ -392,8 +395,8 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
-        }     
-        
+        }
+
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -607,21 +610,19 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder htmlContent = new StringBuilder();
-            htmlContent.append(                             
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>No.R.M</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>Nama Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Tanggal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='38%' colspan='3'>Klasifikasi Ketergantungan Pasien</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>Kamar/Bangsal</td>"+
-                "</tr>"+
-                "<tr class='isi'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Minimal</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Partial</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>"+
-                "</tr>"
-            );     
+            htmlContent.append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%' rowspan='2'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>No.R.M</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>Nama Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%' rowspan='2'>Tanggal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='38%' colspan='3'>Klasifikasi Ketergantungan Pasien</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='20%' rowspan='2'>Kamar/Bangsal</td>").
+                append("</tr>").
+                append("<tr class='isi'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Minimal</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Partial</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center'>Total</td>").
+                append("</tr>");     
             ps=koneksi.prepareStatement(
                 "select data_klasifikasi_pasien_ranap.tanggal,data_klasifikasi_pasien_ranap.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,"+
                 "data_klasifikasi_pasien_ranap.Minimal,data_klasifikasi_pasien_ranap.Partial,data_klasifikasi_pasien_ranap.Total,"+
@@ -672,30 +673,26 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
                         jmltotal=jmltotal+1;
                     }
                     
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='center'>"+i+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("no_rkm_medis")+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("nm_pasien")+"</td>"+
-                            "<td valign='middle' align='center'>"+rs.getString("tanggal")+"</td>"+
-                            "<td valign='middle' align='center'>"+minimal+"</td>"+
-                            "<td valign='middle' align='center'>"+partial+"</td>"+
-                            "<td valign='middle' align='center'>"+total+"</td>"+
-                            "<td valign='middle' align='left'>"+rs.getString("ruang")+"</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='center'>").append(i).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("no_rkm_medis")).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("nm_pasien")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(rs.getString("tanggal")).append("</td>").
+                            append("<td valign='middle' align='center'>").append(minimal).append("</td>").
+                            append("<td valign='middle' align='center'>").append(partial).append("</td>").
+                            append("<td valign='middle' align='center'>").append(total).append("</td>").
+                            append("<td valign='middle' align='left'>").append(rs.getString("ruang")).append("</td>").
+                        append("</tr>");
                     i++;
                 }
                 if(i>1){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' align='right' colspan='4'>Total :</td>"+
-                            "<td valign='middle' align='center'>"+jmlminimal+"</td>"+
-                            "<td valign='middle' align='center'>"+jmlpartial+"</td>"+
-                            "<td valign='middle' align='center'>"+jmltotal+"</td>"+
-                            "<td valign='middle' align='center'>&nbsp;</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' align='right' colspan='4'>Total :</td>").
+                            append("<td valign='middle' align='center'>").append(jmlminimal).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmlpartial).append("</td>").
+                            append("<td valign='middle' align='center'>").append(jmltotal).append("</td>").
+                            append("<td valign='middle' align='center'>&nbsp;</td>").
+                        append("</tr>");
                 }                    
             } catch (Exception e) {
                 System.out.println("Notif : "+e);

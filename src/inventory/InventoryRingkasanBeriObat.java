@@ -944,31 +944,30 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     File f;            
                     BufferedWriter bw; 
 
-                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)","Laporan 4 (Jasper)"},"Laporan 1 (HTML)");
+                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Kode Barang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='45%'>Nama Barang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Satuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Jenis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Jumlah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Total</td>"+
-                                    "</tr>"
-                                ); 
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Kode Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45%'>Nama Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Satuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Jenis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Jumlah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Total</td>").
+                                    append("</tr>"); 
                                 for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
-                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,4)+"</td>"+
-                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,5)+"</td>"+
-                                        "</tr>"
-                                    ); 
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("</tr>"); 
                                 }            
 
                                 f = new File("RingkasanBeriObat.html");            
@@ -998,27 +997,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             break;
                         case "Laporan 2 (WPS)":
                                 htmlContent = new StringBuilder();
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Kode Barang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='45%'>Nama Barang</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Satuan</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Jenis</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Jumlah</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Total</td>"+
-                                    "</tr>"
-                                ); 
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Kode Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45%'>Nama Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Satuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Jenis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Jumlah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Total</td>").
+                                    append("</tr>"); 
                                 for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,0)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,1)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,2)+"</td>"+
-                                            "<td valign='top'>"+tabMode.getValueAt(i,3)+"</td>"+
-                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,4)+"</td>"+
-                                            "<td valign='top' align='right'>"+tabMode.getValueAt(i,5)+"</td>"+
-                                        "</tr>"
-                                    ); 
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("</tr>"); 
                                 }            
 
                                 f = new File("RingkasanBeriObat.wps");            
@@ -1044,18 +1039,62 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 );
                                 htmlContent=null;
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break;
-                        case "Laporan 3 (CSV)":
+                        case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Kode Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='45%'>Nama Barang</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Satuan</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Jenis</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Jumlah</td>").
+                                        append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Total</td>").
+                                    append("</tr>"); 
+                                for(i=0;i<tabMode.getRowCount();i++){  
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,0)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,1)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,2)).append("</td>").
+                                            append("<td valign='top'>").append(tabMode.getValueAt(i,3)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,4)).append("</td>").
+                                            append("<td valign='top' align='right'>").append(tabMode.getValueAt(i,5)).append("</td>").
+                                        append("</tr>"); 
+                                }            
+
+                                f = new File("RingkasanBeriObat.xls");
+                                bw = new BufferedWriter(new FileWriter(f));            
+                                bw.write("<html>"+
+                                            "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                            "<body>"+
+                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    "<tr class='isi2'>"+
+                                                        "<td valign='top' align='center'>"+
+                                                            "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                            akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                            akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                            "<font size='2' face='Tahoma'>RINGKASAN PEMBERIAN OBAT/ALKES/BHP PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+        
+                                                        "</td>"+
+                                                   "</tr>"+
+                                                "</table>"+
+                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    htmlContent.toString()+
+                                                "</table>"+
+                                            "</body>"+                   
+                                         "</html>"
+                                );
+                                htmlContent=null;
+                                bw.close();                         
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                        case "Laporan 4 (CSV)":
                                 //"Kode Barang","Nama Barang","Satuan","Jenis","Jumlah","Total","Kode Sat"
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
                                     "\"Kode Barang\";\"Nama Barang\";\"Satuan\";\"Jenis\";\"Jumlah\";\"Total\"\n"
                                 ); 
                                 for(i=0;i<tabMode.getRowCount();i++){  
-                                    htmlContent.append(                             
-                                        "\""+tabMode.getValueAt(i,0)+"\";\""+tabMode.getValueAt(i,1)+"\";\""+tabMode.getValueAt(i,2)+"\";\""+tabMode.getValueAt(i,3)+"\";\""+tabMode.getValueAt(i,4)+"\";\""+tabMode.getValueAt(i,5)+"\"\n"
-                                    ); 
+                                    htmlContent.append("\"").append(tabMode.getValueAt(i,0)).append("\";\"").append(tabMode.getValueAt(i,1)).append("\";\"").append(tabMode.getValueAt(i,2)).append("\";\"").append(tabMode.getValueAt(i,3)).append("\";\"").append(tabMode.getValueAt(i,4)).append("\";\"").append(tabMode.getValueAt(i,5)).append("\"\n"); 
                                 }            
 
                                 f = new File("RingkasanBeriObat.csv");            
@@ -1063,9 +1102,9 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 bw.write(htmlContent.toString());
                                 htmlContent=null;
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break; 
-                        case "Laporan 4 (Jasper)":
+                        case "Laporan 5 (Jasper)":
                                 Map<String, Object> param = new HashMap<>();                 
                                 param.put("namars",akses.getnamars());
                                 param.put("alamatrs",akses.getalamatrs());

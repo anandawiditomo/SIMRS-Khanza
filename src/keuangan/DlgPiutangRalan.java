@@ -426,6 +426,9 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
 
                 StringBuilder htmlContent;
                 String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                             htmlContent = new StringBuilder();
@@ -438,7 +441,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(
@@ -493,7 +496,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>REKAP PEMBAYARAN RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -504,6 +507,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Desktop.getDesktop().browse(f.toURI());
                         break;
@@ -518,7 +522,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(
@@ -573,7 +577,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -584,6 +588,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;
@@ -598,7 +603,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jenis Bayar</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Perujuk</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Registrasi</td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat).append(Emb).append(Tsl</td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'>Obat+Emb+Tsl</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Paket Tindakan</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Operasi</td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'>Laborat</td>").append(
@@ -653,7 +658,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                        "<font size='2' face='Tahoma'>DETAIL JM DOKTER PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                                        "<font size='2' face='Tahoma'>REKAP PIUTANG RAWAT JALAN PERIODE "+Tgl1.getSelectedItem()+" s.d. "+Tgl2.getSelectedItem()+"<br><br></font>"+
                                                     "</td>"+
                                                "</tr>"+
                                             "</table>"+
@@ -664,6 +669,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                                      "</html>"
                             );
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;
@@ -682,6 +688,7 @@ public final class DlgPiutangRalan extends javax.swing.JDialog {
                             bw = new BufferedWriter(new FileWriter(f));
                             bw.write(htmlContent.toString());
 
+                            htmlContent=null;
                             bw.close();
                             Valid.panggilUrl2(f.toString());
                         break;

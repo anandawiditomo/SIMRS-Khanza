@@ -520,9 +520,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 BufferedWriter bw;
 
                 String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
-                        f = new File("JasaTindakanPasien.html");
+                        f = new File("RingkasanJasaTindakanPasien.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -540,7 +543,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
-                        f = new File("JasaTindakanPasien.wps");
+                        f = new File("RingkasanJasaTindakanPasien.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -558,7 +561,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
-                        f = new File("JasaTindakanPasien.xls");
+                        f = new File("RingkasanJasaTindakanPasien.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -576,7 +579,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
-                        f = new File("JasaTindakanPasien.csv");
+                        f = new File("RingkasanJasaTindakanPasien.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
                         bw.close();
@@ -603,9 +606,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 BufferedWriter bw;
 
                 String pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
-                        f = new File("JasaTindakanPasien.html");
+                        f = new File("RingkasanJasaTindakanPasien.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -623,7 +629,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
-                        f = new File("JasaTindakanPasien.wps");
+                        f = new File("RingkasanJasaTindakanPasien.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -641,7 +647,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
-                        f = new File("JasaTindakanPasien.xls");
+                        f = new File("RingkasanJasaTindakanPasien.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML2.getText().replaceAll("<head>","<head><link href=\"jasatindakan.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -659,7 +665,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
-                        f = new File("JasaTindakanPasien.csv");
+                        f = new File("RingkasanJasaTindakanPasien.csv");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML2.getText().replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").trim());
                         bw.close();
@@ -723,16 +729,14 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         StringBuilder htmlContent = new StringBuilder();
-        htmlContent.append(
-            "<tr class='isi'>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>"+
-                 "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>"+
-            "</tr>"
-        );
+        htmlContent.append("<tr class='isi'>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='44%'>Unit/Bagian</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Sarana</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Medis</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jasa Menejemen</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Paket Obat/BHP</td>").
+                 append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'>Total</td>").
+            append("</tr>");
         LoadHTML.setText(
             "<html>"+
               "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+

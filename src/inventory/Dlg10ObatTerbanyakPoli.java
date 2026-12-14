@@ -33,6 +33,7 @@ import java.sql.SQLException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
@@ -549,38 +550,129 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
             );
             bg.close();
             
-            File f = new File("rl4a.html");            
-            BufferedWriter bw = new BufferedWriter(new FileWriter(f));
-            if(TabRawat.getSelectedIndex()==0){
-                bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }else if(TabRawat.getSelectedIndex()==1){
-                bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                            "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi2'>"+
-                                    "<td valign='top' align='center'>"+
-                                        "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                        akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                        akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+        
-                                    "</td>"+
-                               "</tr>"+
-                            "</table>")
-                );
-                bw.close();
-            }                
-            Desktop.getDesktop().browse(f.toURI());
+            File f;
+            BufferedWriter bw;
+
+            String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+            if(pilihan==null){
+                pilihan="";
+            }
+            switch (pilihan) {
+                case "Laporan 1 (HTML)":
+                    f = new File("Data10ObatTerbanyakPoli.html");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Desktop.getDesktop().browse(f.toURI());
+                    break;
+                case "Laporan 2 (WPS)":
+                    f = new File("Data10ObatTerbanyakPoli.wps");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 3 (Excel)":
+                    f = new File("Data10ObatTerbanyakPoli.xls");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("<head>","<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA 10 OBAT TERBANYAK POLI<br>PERIODE REGISTRASI PASIEN "+Tgl1.getSelectedItem()+" - "+Tgl2.getSelectedItem()+"<br><br></font>"+
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+                case "Laporan 4 (CSV)":
+                    f = new File("Data10ObatTerbanyakPoli.csv");
+                    bw = new BufferedWriter(new FileWriter(f));
+                    if(TabRawat.getSelectedIndex()==0){
+                        bw.write(LoadHTML.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }else if(TabRawat.getSelectedIndex()==1){
+                        bw.write(LoadHTML1.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                        bw.close();
+                    }
+                    Valid.panggilUrl2(f.toString());
+                    break;
+            }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }     
@@ -999,24 +1091,20 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                 rspoli=pspoli.executeQuery();
                 i=1;
                 if(rspoli.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
+                        append("</tr>");
                 }
                 rspoli.beforeFirst();
                 while(rspoli.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle'>"+i+"</td>"+
-                            "<td valign='middle'>"+rspoli.getString("nm_poli")+"</td>"+
-                        "</tr>"+
-                        "<tr class='isi'>"+
-                            "<td align='center' valign='middle'></td>"+
-                            "<td align='left' valign='middle'>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle'>").append(i).append("</td>").
+                            append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td align='center' valign='middle'></td>").
+                            append("<td align='left' valign='middle'>");
                     
                     c=0;
                     pspenjab=koneksi.prepareStatement("select kd_pj,png_jawab from penjab where concat(kd_pj, png_jawab) like ?");
@@ -1048,37 +1136,34 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                 rsobat=psobat.executeQuery();
                                 if(rsobat.next()){
                                     c++;
-                                    htmlContent.append(
-                                        "<table width='100%' border='0' align='center' cellspacing='0'>"+
-                                            "<caption>"+rspenjab.getString("png_jawab")+"</caption>"+
-                                            "<tr class='isi'>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>"+
-                                            "</tr>"
-                                    );
+                                    htmlContent.append("<table width='100%' border='0' align='center' cellspacing='0'>").
+                                            append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
+                                            append("</tr>");
                                     rsobat.beforeFirst();
                                     a=1;
                                     while(rsobat.next()){
-                                        htmlContent.append(
-                                            "<tr class='isi'>"+
-                                                "<td>"+a+"</td>"+
-                                                "<td>"+rsobat.getString("kode_brng")+"</td>"+
-                                                "<td>"+rsobat.getString("nama_brng")+"</td>"+
-                                                "<td>"+rsobat.getString("kode_sat")+"</td>"+
-                                                "<td align='right'>"+rsobat.getString("jml")+"</td>"+
-                                                "<td align='right'>"+Sequel.cariIsiAngka(
+                                        htmlContent.append("<tr class='isi'>").
+                                                append("<td>").append(a).append("</td>").
+                                                append("<td>").append(rsobat.getString("kode_brng")).append("</td>").
+                                                append("<td>").append(rsobat.getString("nama_brng")).append("</td>").
+                                                append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
+                                                append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
+                                                append("<td align='right'>").append(Sequel.cariIsiAngka(
                                                         "select count(resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
                                                         "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
                                                         "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
                                                         "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"' "+
-                                                        "group by resep_obat.no_resep")+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rsobat.getDouble("biaya"))+"</td>"+
-                                            "</tr>");
+                                                        "group by resep_obat.no_resep")).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
+                                            append("</tr>");
                                         a++;
                                     }
                                     htmlContent.append(
@@ -1109,10 +1194,8 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                             pspenjab.close();
                         }
                     }
-                    htmlContent.append(
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</td>").
+                        append("</tr>");
                    
                     i++;
                 }
@@ -1149,24 +1232,20 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                 rspoli=pspoli.executeQuery();
                 i=1;
                 if(rspoli.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' width='3%'>No.</td>").
+                            append("<td valign='middle' bgcolor='#FFFAFA' width='97%'>Nama Poli</td>").
+                        append("</tr>");
                 }
                 rspoli.beforeFirst();
                 while(rspoli.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                            "<td valign='middle'>"+i+"</td>"+
-                            "<td valign='middle'>"+rspoli.getString("nm_poli")+"</td>"+
-                        "</tr>"+
-                        "<tr class='isi'>"+
-                            "<td align='center' valign='middle'></td>"+
-                            "<td align='left' valign='middle'>"
-                    );
+                    htmlContent.append("<tr class='isi'>").
+                            append("<td valign='middle'>").append(i).append("</td>").
+                            append("<td valign='middle'>").append(rspoli.getString("nm_poli")).append("</td>").
+                        append("</tr>").
+                        append("<tr class='isi'>").
+                            append("<td align='center' valign='middle'></td>").
+                            append("<td align='left' valign='middle'>");
                     
                     c=0;
                     pspenjab=koneksi.prepareStatement("select kd_pj,png_jawab from penjab where concat(kd_pj, png_jawab) like ?");
@@ -1198,37 +1277,34 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                                 rsobat=psobat.executeQuery();
                                 if(rsobat.next()){
                                     c++;
-                                    htmlContent.append(
-                                        "<table width='100%' border='0' align='center' cellspacing='0'>"+
-                                            "<caption>"+rspenjab.getString("png_jawab")+"</caption>"+
-                                            "<tr class='isi'>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>"+
-                                                "<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>"+
-                                            "</tr>"
-                                    );
+                                    htmlContent.append("<table width='100%' border='0' align='center' cellspacing='0'>").
+                                            append("<caption>").append(rspenjab.getString("png_jawab")).append("</caption>").
+                                            append("<tr class='isi'>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='4%'>No.</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='15%'>Kode Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='43%'>Nama Barang</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Satuan</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Obat</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>Jml.Resep</td>").
+                                                append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='17%'>Nilai Obat</td>").
+                                            append("</tr>");
                                     rsobat.beforeFirst();
                                     a=1;
                                     while(rsobat.next()){
-                                        htmlContent.append(
-                                            "<tr class='isi'>"+
-                                                "<td>"+a+"</td>"+
-                                                "<td>"+rsobat.getString("kode_brng")+"</td>"+
-                                                "<td>"+rsobat.getString("nama_brng")+"</td>"+
-                                                "<td>"+rsobat.getString("kode_sat")+"</td>"+
-                                                "<td align='right'>"+rsobat.getString("jml")+"</td>"+
-                                                "<td align='right'>"+Sequel.cariIsiAngka(
+                                        htmlContent.append("<tr class='isi'>").
+                                                append("<td>").append(a).append("</td>").
+                                                append("<td>").append(rsobat.getString("kode_brng")).append("</td>").
+                                                append("<td>").append(rsobat.getString("nama_brng")).append("</td>").
+                                                append("<td>").append(rsobat.getString("kode_sat")).append("</td>").
+                                                append("<td align='right'>").append(rsobat.getString("jml")).append("</td>").
+                                                append("<td align='right'>").append(Sequel.cariIsiAngka(
                                                         "select count(resep_obat.no_resep) from resep_obat inner join detail_pemberian_obat inner join reg_periksa on detail_pemberian_obat.tgl_perawatan=resep_obat.tgl_perawatan "+
                                                         "and detail_pemberian_obat.jam=resep_obat.jam and detail_pemberian_obat.no_rawat=resep_obat.no_rawat and resep_obat.no_rawat=reg_periksa.no_rawat "+
                                                         "where detail_pemberian_obat.kode_brng='"+rsobat.getString("kode_brng")+"' and detail_pemberian_obat.status='Ralan' and reg_periksa.kd_pj='"+rspenjab.getString("kd_pj")+"' "+
                                                         "and reg_periksa.tgl_registrasi between '"+Valid.SetTgl(Tgl1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(Tgl2.getSelectedItem()+"")+"' and reg_periksa.kd_poli='"+rspoli.getString("kd_poli")+"' "+
-                                                        "group by resep_obat.no_resep")+"</td>"+
-                                                "<td align='right'>"+Valid.SetAngka(rsobat.getDouble("biaya"))+"</td>"+
-                                            "</tr>");
+                                                        "group by resep_obat.no_resep")).append("</td>").
+                                                append("<td align='right'>").append(Valid.SetAngka(rsobat.getDouble("biaya"))).append("</td>").
+                                            append("</tr>");
                                         a++;
                                     }
                                     htmlContent.append(
@@ -1259,10 +1335,8 @@ public final class Dlg10ObatTerbanyakPoli extends javax.swing.JDialog {
                             pspenjab.close();
                         }
                     }
-                    htmlContent.append(
-                            "</td>"+
-                        "</tr>"
-                    );
+                    htmlContent.append("</td>").
+                        append("</tr>");
                    
                     i++;
                 }

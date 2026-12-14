@@ -44,7 +44,6 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.HyperlinkEvent;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import javax.swing.SwingUtilities;
@@ -1006,19 +1005,18 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>"+
-                "</tr>"); 
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>").
+                append("</tr>"); 
             ps=koneksi.prepareStatement(
                  "select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.jnj_jabatan,"+
                  "pegawai.departemen,pegawai.bidang,pegawai.stts_kerja,pegawai.pendidikan,"+
@@ -1040,29 +1038,27 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'>"+i+"</td>"+
-                          "<td valign='middle' align='center'>"+rs.getString("nik")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("nama")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jbtn")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jnj_jabatan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("departemen")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("bidang")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("stts_kerja")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("pendidikan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("mulai_kerja")+"</td>"+
-                        "</tr>");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'></td>"+
-                          "<td valign='middle' colspan='9'>"+
-                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>"+
-                                "</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'>").append(i).append("</td>").
+                          append("<td valign='middle' align='center'>").append(rs.getString("nik")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("nama")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jbtn")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jnj_jabatan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("departemen")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("bidang")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("stts_kerja")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("pendidikan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("mulai_kerja")).append("</td>").
+                        append("</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'></td>").
+                          append("<td valign='middle' colspan='9'>").
+                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>").
+                                append("</tr>");
                     
                     ps2=koneksi.prepareStatement("SELECT berkas_pegawai.nik, berkas_pegawai.tgl_uploud,berkas_pegawai.kode_berkas," +
                         "master_berkas_pegawai.nama_berkas,berkas_pegawai.berkas from berkas_pegawai inner join " +
@@ -1074,12 +1070,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         ps2.setString(1,rs.getString("nik"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' align='center'>"+i2+"</td>"+
-                                    "<td valign='middle' align='center'>"+rs2.getString("tgl_uploud")+"</td>"+
-                                    "<td valign='middle'><a href='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/"+rs2.getString("berkas")+"'>"+rs2.getString("nama_berkas")+"</a></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' align='center'>").append(i2).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
+                                    append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                append("</tr>");
                             i2++;
                         }
                     } catch (Exception e) {
@@ -1092,10 +1087,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                            "</table>"+
-                          "</td>"+
-                        "</tr>");
+                    htmlContent.append("</table>").
+                          append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {
@@ -1125,19 +1119,18 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>"+
-                "</tr>"); 
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>").
+                append("</tr>"); 
             ps=koneksi.prepareStatement(
                  "select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.jnj_jabatan,"+
                  "pegawai.departemen,pegawai.bidang,pegawai.stts_kerja,pegawai.pendidikan,"+
@@ -1159,29 +1152,27 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'>"+i+"</td>"+
-                          "<td valign='middle' align='center'>"+rs.getString("nik")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("nama")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jbtn")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jnj_jabatan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("departemen")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("bidang")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("stts_kerja")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("pendidikan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("mulai_kerja")+"</td>"+
-                        "</tr>");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'></td>"+
-                          "<td valign='middle' colspan='9'>"+
-                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>"+
-                                "</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'>").append(i).append("</td>").
+                          append("<td valign='middle' align='center'>").append(rs.getString("nik")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("nama")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jbtn")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jnj_jabatan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("departemen")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("bidang")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("stts_kerja")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("pendidikan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("mulai_kerja")).append("</td>").
+                        append("</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'></td>").
+                          append("<td valign='middle' colspan='9'>").
+                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>").
+                                append("</tr>");
                     
                     ps2=koneksi.prepareStatement("SELECT berkas_pegawai.nik, berkas_pegawai.tgl_uploud,berkas_pegawai.kode_berkas," +
                         "master_berkas_pegawai.nama_berkas,berkas_pegawai.berkas from berkas_pegawai inner join " +
@@ -1193,12 +1184,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         ps2.setString(1,rs.getString("nik"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' align='center'>"+i2+"</td>"+
-                                    "<td valign='middle' align='center'>"+rs2.getString("tgl_uploud")+"</td>"+
-                                    "<td valign='middle'><a href='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/"+rs2.getString("berkas")+"'>"+rs2.getString("nama_berkas")+"</a></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' align='center'>").append(i2).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
+                                    append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                append("</tr>");
                             i2++;
                         }
                     } catch (Exception e) {
@@ -1211,10 +1201,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                            "</table>"+
-                          "</td>"+
-                        "</tr>");
+                    htmlContent.append("</table>").
+                          append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {
@@ -1244,19 +1233,18 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>"+
-                "</tr>"); 
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>").
+                append("</tr>"); 
             ps=koneksi.prepareStatement(
                  "select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.jnj_jabatan,"+
                  "pegawai.departemen,pegawai.bidang,pegawai.stts_kerja,pegawai.pendidikan,"+
@@ -1278,29 +1266,27 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'>"+i+"</td>"+
-                          "<td valign='middle' align='center'>"+rs.getString("nik")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("nama")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jbtn")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jnj_jabatan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("departemen")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("bidang")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("stts_kerja")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("pendidikan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("mulai_kerja")+"</td>"+
-                        "</tr>");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'></td>"+
-                          "<td valign='middle' colspan='9'>"+
-                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>"+
-                                "</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'>").append(i).append("</td>").
+                          append("<td valign='middle' align='center'>").append(rs.getString("nik")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("nama")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jbtn")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jnj_jabatan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("departemen")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("bidang")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("stts_kerja")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("pendidikan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("mulai_kerja")).append("</td>").
+                        append("</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'></td>").
+                          append("<td valign='middle' colspan='9'>").
+                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>").
+                                append("</tr>");
                     
                     ps2=koneksi.prepareStatement("SELECT berkas_pegawai.nik, berkas_pegawai.tgl_uploud,berkas_pegawai.kode_berkas," +
                         "master_berkas_pegawai.nama_berkas,berkas_pegawai.berkas from berkas_pegawai inner join " +
@@ -1312,12 +1298,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         ps2.setString(1,rs.getString("nik"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' align='center'>"+i2+"</td>"+
-                                    "<td valign='middle' align='center'>"+rs2.getString("tgl_uploud")+"</td>"+
-                                    "<td valign='middle'><a href='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/"+rs2.getString("berkas")+"'>"+rs2.getString("nama_berkas")+"</a></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' align='center'>").append(i2).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
+                                    append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                append("</tr>");
                             i2++;
                         }
                     } catch (Exception e) {
@@ -1330,10 +1315,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                            "</table>"+
-                          "</td>"+
-                        "</tr>");
+                    htmlContent.append("</table>").
+                          append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {
@@ -1363,19 +1347,18 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>"+
-                "</tr>"); 
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>").
+                append("</tr>"); 
             ps=koneksi.prepareStatement(
                  "select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.jnj_jabatan,"+
                  "pegawai.departemen,pegawai.bidang,pegawai.stts_kerja,pegawai.pendidikan,"+
@@ -1397,29 +1380,27 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'>"+i+"</td>"+
-                          "<td valign='middle' align='center'>"+rs.getString("nik")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("nama")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jbtn")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jnj_jabatan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("departemen")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("bidang")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("stts_kerja")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("pendidikan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("mulai_kerja")+"</td>"+
-                        "</tr>");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'></td>"+
-                          "<td valign='middle' colspan='9'>"+
-                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>"+
-                                "</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'>").append(i).append("</td>").
+                          append("<td valign='middle' align='center'>").append(rs.getString("nik")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("nama")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jbtn")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jnj_jabatan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("departemen")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("bidang")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("stts_kerja")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("pendidikan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("mulai_kerja")).append("</td>").
+                        append("</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'></td>").
+                          append("<td valign='middle' colspan='9'>").
+                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>").
+                                append("</tr>");
                     
                     ps2=koneksi.prepareStatement("SELECT berkas_pegawai.nik, berkas_pegawai.tgl_uploud,berkas_pegawai.kode_berkas," +
                         "master_berkas_pegawai.nama_berkas,berkas_pegawai.berkas from berkas_pegawai inner join " +
@@ -1431,12 +1412,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         ps2.setString(1,rs.getString("nik"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' align='center'>"+i2+"</td>"+
-                                    "<td valign='middle' align='center'>"+rs2.getString("tgl_uploud")+"</td>"+
-                                    "<td valign='middle'><a href='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/"+rs2.getString("berkas")+"'>"+rs2.getString("nama_berkas")+"</a></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' align='center'>").append(i2).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
+                                    append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                append("</tr>");
                             i2++;
                         }
                     } catch (Exception e) {
@@ -1449,10 +1429,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                            "</table>"+
-                          "</td>"+
-                        "</tr>");
+                    htmlContent.append("</table>").
+                          append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {
@@ -1482,19 +1461,18 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             htmlContent = new StringBuilder();
-            htmlContent.append(
-                "<tr class='head'>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>"+
-                    "<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>"+
-                "</tr>"); 
+            htmlContent.append("<tr class='head'>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='2%'>No.</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='7%'>NIP</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='23%'>Nama Pegawai</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Jenjang Jabatan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Departemen</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Bidang</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='10%'>Status Karyawan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'>Pendidikan</td>").
+                    append("<td valign='middle' bgcolor='#FFFAFA' align='center' width='5%'>Mulai Kerja</td>").
+                append("</tr>"); 
             ps=koneksi.prepareStatement(
                  "select pegawai.nik,pegawai.nama,pegawai.jbtn,pegawai.jnj_jabatan,"+
                  "pegawai.departemen,pegawai.bidang,pegawai.stts_kerja,pegawai.pendidikan,"+
@@ -1516,29 +1494,27 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 rs=ps.executeQuery();
                 i=1;
                 while(rs.next()){
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'>"+i+"</td>"+
-                          "<td valign='middle' align='center'>"+rs.getString("nik")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("nama")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jbtn")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("jnj_jabatan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("departemen")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("bidang")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("stts_kerja")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("pendidikan")+"</td>"+
-                          "<td valign='middle'>"+rs.getString("mulai_kerja")+"</td>"+
-                        "</tr>");
-                    htmlContent.append(
-                        "<tr class='isi'>"+
-                          "<td valign='middle' align='center'></td>"+
-                          "<td valign='middle' colspan='9'>"+
-                             "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>"+
-                                    "<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>"+
-                                "</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'>").append(i).append("</td>").
+                          append("<td valign='middle' align='center'>").append(rs.getString("nik")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("nama")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jbtn")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("jnj_jabatan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("departemen")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("bidang")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("stts_kerja")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("pendidikan")).append("</td>").
+                          append("<td valign='middle'>").append(rs.getString("mulai_kerja")).append("</td>").
+                        append("</tr>");
+                    htmlContent.append("<tr class='isi'>").
+                          append("<td valign='middle' align='center'></td>").
+                          append("<td valign='middle' colspan='9'>").
+                             append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                append("<tr class='isi'>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='2%'>No.</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='10%'>Tgl.Uploud</td>").
+                                    append("<td valign='middle' bgcolor='#fdfff9' align='center' width='88%'>Berkas Pegawai</td>").
+                                append("</tr>");
                     
                     ps2=koneksi.prepareStatement("SELECT berkas_pegawai.nik, berkas_pegawai.tgl_uploud,berkas_pegawai.kode_berkas," +
                         "master_berkas_pegawai.nama_berkas,berkas_pegawai.berkas from berkas_pegawai inner join " +
@@ -1550,12 +1526,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                         ps2.setString(1,rs.getString("nik"));
                         rs2=ps2.executeQuery();
                         while(rs2.next()){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='middle' align='center'>"+i2+"</td>"+
-                                    "<td valign='middle' align='center'>"+rs2.getString("tgl_uploud")+"</td>"+
-                                    "<td valign='middle'><a href='http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/penggajian/"+rs2.getString("berkas")+"'>"+rs2.getString("nama_berkas")+"</a></td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='middle' align='center'>").append(i2).append("</td>").
+                                    append("<td valign='middle' align='center'>").append(rs2.getString("tgl_uploud")).append("</td>").
+                                    append("<td valign='middle'><a href='http://").append(koneksiDB.HOSTHYBRIDWEB()).append(":").append(koneksiDB.PORTWEB()).append("/").append(koneksiDB.HYBRIDWEB()).append("/penggajian/").append(rs2.getString("berkas")).append("'>").append(rs2.getString("nama_berkas")).append("</a></td>").
+                                append("</tr>");
                             i2++;
                         }
                     } catch (Exception e) {
@@ -1568,10 +1543,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                             ps2.close();
                         }
                     }
-                    htmlContent.append(
-                            "</table>"+
-                          "</td>"+
-                        "</tr>");
+                    htmlContent.append("</table>").
+                          append("</td>").
+                        append("</tr>");
                     i++;
                 }
             } catch (Exception e) {

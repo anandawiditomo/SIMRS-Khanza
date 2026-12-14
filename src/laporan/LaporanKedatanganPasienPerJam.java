@@ -457,145 +457,153 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='64' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,35).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,36).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,37).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,38).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,39).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,40).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,41).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,42).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,43).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,44).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,45).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,46).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,47).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,48).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,49).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,50).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,51).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,52).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,53).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,54).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,55).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,56).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,57).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,58).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,59).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,60).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,61).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,62).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,63).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,36).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,37).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,38).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,39).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,40).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,41).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,42).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,43).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,44).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,45).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,46).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,47).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,48).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,49).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,50).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,51).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,52).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,53).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,54).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,55).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,56).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,57).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,58).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,59).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,60).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,61).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,62).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,63).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -609,159 +617,155 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                         f = new File("KedatanganPasienPerJam.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7040px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='64' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,35).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,36).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,37).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,38).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,39).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,40).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,41).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,42).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,43).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,44).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,45).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,46).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,47).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,48).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,49).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,50).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,51).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,52).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,53).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,54).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,55).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,56).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,57).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,58).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,59).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,60).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,61).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,62).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,63).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,36).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,37).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,38).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,39).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,40).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,41).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,42).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,43).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,44).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,45).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,46).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,47).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,48).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,49).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,50).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,51).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,52).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,53).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,54).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,55).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,56).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,57).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,58).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,59).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,60).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,61).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,62).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,63).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -775,159 +779,155 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                         f = new File("KedatanganPasienPerJam.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7040px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='64' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>1(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>2(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>3(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>4(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>5(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>6(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>7(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>8(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>9(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>10(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>11(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>12(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>13(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>14(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>15(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>16(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>17(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>18(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>19(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>20(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>21(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>22(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>23(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>24(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>25(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>26(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>27(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>28(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>29(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>30(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>31(</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>)</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Total</b></td>").
+                            append("</tr>");
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))+"</td>"+
-                                    "<td valign='top'>"+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,35).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,36).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,37).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,38).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,39).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,40).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,41).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,42).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,43).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,44).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,45).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,46).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,47).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,48).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,49).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,50).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,51).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,52).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,53).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,54).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,55).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,56).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,57).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,58).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,59).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,60).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,61).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,62).toString()+"</td>"+
-                                    "<td valign='top'>"+tbJadwal.getValueAt(i,63).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,0).toString()).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,35).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,36).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,37).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,38).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,39).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,40).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,41).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,42).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,43).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,44).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,45).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,46).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,47).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,48).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,49).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,50).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,51).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,52).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,53).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,54).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,55).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,56).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,57).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,58).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,59).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,60).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,61).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,62).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbJadwal.getValueAt(i,63).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -941,19 +941,10 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                         f = new File("KedatanganPasienPerJam.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='7040px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>KEDATANGAN PASIEN PER JAM<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
@@ -962,9 +953,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                             "\"Jam\";\"1(\";\")\";\"2(\";\")\";\"3(\";\")\";\"4(\";\")\";\"5(\";\")\";\"6(\";\")\";\"7(\";\")\";\"8(\";\")\";\"9(\";\")\";\"10(\";\")\";\"11(\";\")\";\"12(\";\")\";\"13(\";\")\";\"14(\";\")\";\"15(\";\")\";\"16(\";\")\";\"17(\";\")\";\"18(\";\")\";\"19(\";\")\";\"20(\";\")\";\"21(\";\")\";\"22(\";\")\";\"23(\";\")\";\"24(\";\")\";\"25(\";\")\";\"26(\";\")\";\"27(\";\")\";\"28(\";\")\";\"29(\";\")\";\"30(\";\")\";\"31(\";\")\";\"Total\"\n"
                         );
                         for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append(
-                                "\""+tbJadwal.getValueAt(i,0).toString()+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))+"\";\""+Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))+"\";\""+tbJadwal.getValueAt(i,35).toString()+"\";\""+tbJadwal.getValueAt(i,36).toString()+"\";\""+tbJadwal.getValueAt(i,37).toString()+"\";\""+tbJadwal.getValueAt(i,38).toString()+"\";\""+tbJadwal.getValueAt(i,39).toString()+"\";\""+tbJadwal.getValueAt(i,40).toString()+"\";\""+tbJadwal.getValueAt(i,41).toString()+"\";\""+tbJadwal.getValueAt(i,42).toString()+"\";\""+tbJadwal.getValueAt(i,43).toString()+"\";\""+tbJadwal.getValueAt(i,44).toString()+"\";\""+tbJadwal.getValueAt(i,45).toString()+"\";\""+tbJadwal.getValueAt(i,46).toString()+"\";\""+tbJadwal.getValueAt(i,47).toString()+"\";\""+tbJadwal.getValueAt(i,48).toString()+"\";\""+tbJadwal.getValueAt(i,49).toString()+"\";\""+tbJadwal.getValueAt(i,50).toString()+"\";\""+tbJadwal.getValueAt(i,51).toString()+"\";\""+tbJadwal.getValueAt(i,52).toString()+"\";\""+tbJadwal.getValueAt(i,53).toString()+"\";\""+tbJadwal.getValueAt(i,54).toString()+"\";\""+tbJadwal.getValueAt(i,55).toString()+"\";\""+tbJadwal.getValueAt(i,56).toString()+"\";\""+tbJadwal.getValueAt(i,57).toString()+"\";\""+tbJadwal.getValueAt(i,58).toString()+"\";\""+tbJadwal.getValueAt(i,59).toString()+"\";\""+tbJadwal.getValueAt(i,60).toString()+"\";\""+tbJadwal.getValueAt(i,61).toString()+"\";\""+tbJadwal.getValueAt(i,62).toString()+"\";\""+tbJadwal.getValueAt(i,63).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbJadwal.getValueAt(i,0).toString()).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,1).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,2).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,3).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,4).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,5).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,6).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,7).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,8).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,9).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,10).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,11).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,12).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,13).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,14).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,15).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,16).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,17).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,18).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,19).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,20).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,21).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,22).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,23).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,24).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,25).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,26).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,27).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,28).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,29).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,30).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,31).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,32).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,33).toString()))).append("\";\"").append(Valid.SetAngka(Valid.SetAngka(tbJadwal.getValueAt(i,34).toString()))).append("\";\"").append(tbJadwal.getValueAt(i,35).toString()).append("\";\"").append(tbJadwal.getValueAt(i,36).toString()).append("\";\"").append(tbJadwal.getValueAt(i,37).toString()).append("\";\"").append(tbJadwal.getValueAt(i,38).toString()).append("\";\"").append(tbJadwal.getValueAt(i,39).toString()).append("\";\"").append(tbJadwal.getValueAt(i,40).toString()).append("\";\"").append(tbJadwal.getValueAt(i,41).toString()).append("\";\"").append(tbJadwal.getValueAt(i,42).toString()).append("\";\"").append(tbJadwal.getValueAt(i,43).toString()).append("\";\"").append(tbJadwal.getValueAt(i,44).toString()).append("\";\"").append(tbJadwal.getValueAt(i,45).toString()).append("\";\"").append(tbJadwal.getValueAt(i,46).toString()).append("\";\"").append(tbJadwal.getValueAt(i,47).toString()).append("\";\"").append(tbJadwal.getValueAt(i,48).toString()).append("\";\"").append(tbJadwal.getValueAt(i,49).toString()).append("\";\"").append(tbJadwal.getValueAt(i,50).toString()).append("\";\"").append(tbJadwal.getValueAt(i,51).toString()).append("\";\"").append(tbJadwal.getValueAt(i,52).toString()).append("\";\"").append(tbJadwal.getValueAt(i,53).toString()).append("\";\"").append(tbJadwal.getValueAt(i,54).toString()).append("\";\"").append(tbJadwal.getValueAt(i,55).toString()).append("\";\"").append(tbJadwal.getValueAt(i,56).toString()).append("\";\"").append(tbJadwal.getValueAt(i,57).toString()).append("\";\"").append(tbJadwal.getValueAt(i,58).toString()).append("\";\"").append(tbJadwal.getValueAt(i,59).toString()).append("\";\"").append(tbJadwal.getValueAt(i,60).toString()).append("\";\"").append(tbJadwal.getValueAt(i,61).toString()).append("\";\"").append(tbJadwal.getValueAt(i,62).toString()).append("\";\"").append(tbJadwal.getValueAt(i,63).toString()).append("\"\n");
                         }
                         f = new File("KedatanganPasienPerJam.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -974,10 +963,10 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-            
+
                         Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
                         int row=tabMode.getRowCount();
-                        for(int r=0;r<row;r++){  
+                        for(int r=0;r<row;r++){
                             Sequel.menyimpan("temporary","'"+r+"','"+
                                             tabMode.getValueAt(r,0).toString()+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,1).toString()))+"','"+
@@ -1011,18 +1000,18 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,29).toString()))+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,30).toString()))+"','"+
                                             Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,31).toString()))+"','"+
-                                            Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString()))+"','','','','"+akses.getalamatip()+"'","kedatangan pasien per jam"); 
+                                            Valid.SetAngka3(Double.parseDouble(tabMode.getValueAt(r,32).toString()))+"','','','','"+akses.getalamatip()+"'","kedatangan pasien per jam");
                         }
-            
-                        Map<String, Object> param = new HashMap<>();   
+
+                        Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("periode","01 - 31 BULAN "+BlnCari.getSelectedItem()+" TAHUN "+ThnCari.getSelectedItem());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                             param.put("jd1","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)+")");
                             param.put("jd2","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),2)+")");
                             param.put("jd3","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),3)+")");
@@ -1054,7 +1043,7 @@ public class LaporanKedatanganPasienPerJam extends javax.swing.JDialog {
                             param.put("jd29","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),29)+")");
                             param.put("jd30","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),30)+")");
                             param.put("jd31","("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),31)+")");
-                            Valid.MyReportqry("rptKedatanganPasienPerJam.jasper","report","::[ Kedatangan Pasien Per Jam ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);   
+                            Valid.MyReportqry("rptKedatanganPasienPerJam.jasper","report","::[ Kedatangan Pasien Per Jam ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                         break;
                 }
             }catch(Exception e){

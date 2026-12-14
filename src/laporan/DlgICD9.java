@@ -564,10 +564,13 @@ public final class DlgICD9 extends javax.swing.JDialog {
             Valid.textKosong(Panjang,"Deskripsi Pajang");
         }else{            
             if(Sequel.menyimpantf("icd9","?,?,?,?,?,?","Kode Prosedur",6,new String[]{
-                Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),
-                cmbACCPDX.getSelectedItem().toString(),cmbIM.getSelectedItem().toString()
+                Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),cmbACCPDX.getSelectedItem().toString(),cmbIM.getSelectedItem().toString()
             })==true){
-                runBackground(() ->tampil());
+                tabMode.addRow(new Object[]{
+                    false,Kode.getText(),Panjang.getText(),Pendek.getText(),cmbValidCode.getSelectedItem().toString(),cmbACCPDX.getSelectedItem().toString(),
+                    cmbIM.getSelectedItem().toString()
+                });
+                LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }
         }
@@ -652,7 +655,7 @@ public final class DlgICD9 extends javax.swing.JDialog {
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
-        }else if(tabMode.getRowCount()!=0){  
+        }else if(tabMode.getRowCount()!=0){
             try{
                 File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
@@ -674,31 +677,37 @@ public final class DlgICD9 extends javax.swing.JDialog {
                 StringBuilder htmlContent;
 
                 String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
+                if(pilihan==null){
+                    pilihan="";
+                }
                 switch (pilihan) {
                     case "Laporan 1 (HTML)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -712,45 +721,39 @@ public final class DlgICD9 extends javax.swing.JDialog {
                         f = new File("DataProsedur.html");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Desktop.getDesktop().browse(f.toURI());
                         break;
                     case "Laporan 2 (WPS)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -764,45 +767,39 @@ public final class DlgICD9 extends javax.swing.JDialog {
                         f = new File("DataProsedur.wps");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 3 (Excel)":
                         htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>P</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi2'>").
+                                append("<td valign='top' colspan='6' align='center'>").
+                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
+                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
+                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
+                                    append("<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>").
+                                append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Panjang</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Deskripsi Pendek</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Valid Code</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ACC PDX</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>IM</b></td>").
+                            append("</tr>");
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "<tr class='isi'>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,0).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,1).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,2).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,3).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,4).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,5).toString()+"</td>"+
-                                    "<td valign='top'>"+tbPenyakit.getValueAt(i,6).toString()+"</td>"+
-                                "</tr>");
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,1).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,2).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,3).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,4).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,5).toString()).append("</td>").
+                                    append("<td valign='top'>").append(tbPenyakit.getValueAt(i,6).toString()).append("</td>").
+                                append("</tr>");
                         }
                         LoadHTML.setText(
                             "<html>"+
@@ -816,30 +813,19 @@ public final class DlgICD9 extends javax.swing.JDialog {
                         f = new File("DataProsedur.xls");
                         bw = new BufferedWriter(new FileWriter(f));
                         bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
-                                    "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
-                                        "<tr class='isi2'>"+
-                                            "<td valign='top' align='center'>"+
-                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
-                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
-                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                                "<font size='2' face='Tahoma'>DATA PROSEDUR<br><br></font>"+
-                                            "</td>"+
-                                       "</tr>"+
-                                    "</table>")
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
                         );
                         bw.close();
+                        LoadHTML.setText("");
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 4 (CSV)":
                         htmlContent = new StringBuilder();
                         htmlContent.append(
-                            "\"P\";\"Kode\";\"Deskripsi Panjang\";\"Deskripsi Pendek\";\"Valid Code\";\"ACC PDX\";\"IM\"\n"
+                            "\"Kode\";\"Deskripsi Panjang\";\"Deskripsi Pendek\";\"Valid Code\";\"ACC PDX\";\"IM\"\n"
                         );
                         for (int i = 0; i < tabMode.getRowCount(); i++) {
-                            htmlContent.append(
-                                "\""+tbPenyakit.getValueAt(i,0).toString()+"\";\""+tbPenyakit.getValueAt(i,1).toString()+"\";\""+tbPenyakit.getValueAt(i,2).toString()+"\";\""+tbPenyakit.getValueAt(i,3).toString()+"\";\""+tbPenyakit.getValueAt(i,4).toString()+"\";\""+tbPenyakit.getValueAt(i,5).toString()+"\";\""+tbPenyakit.getValueAt(i,6).toString()+"\"\n"
-                            );
+                            htmlContent.append("\"").append(tbPenyakit.getValueAt(i,1).toString()).append("\";\"").append(tbPenyakit.getValueAt(i,2).toString()).append("\";\"").append(tbPenyakit.getValueAt(i,3).toString()).append("\";\"").append(tbPenyakit.getValueAt(i,4).toString()).append("\";\"").append(tbPenyakit.getValueAt(i,5).toString()).append("\";\"").append(tbPenyakit.getValueAt(i,6).toString()).append("\"\n");
                         }
                         f = new File("DataProsedur.csv");
                         bw = new BufferedWriter(new FileWriter(f));
@@ -849,14 +835,14 @@ public final class DlgICD9 extends javax.swing.JDialog {
                         Valid.panggilUrl2(f.toString());
                         break;
                     case "Laporan 5 (Jasper)":
-                        Map<String, Object> param = new HashMap<>();    
+                        Map<String, Object> param = new HashMap<>();
                             param.put("namars",akses.getnamars());
                             param.put("alamatrs",akses.getalamatrs());
                             param.put("kotars",akses.getkabupatenrs());
                             param.put("propinsirs",akses.getpropinsirs());
                             param.put("kontakrs",akses.getkontakrs());
-                            param.put("emailrs",akses.getemailrs());   
-                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));           
+                            param.put("emailrs",akses.getemailrs());
+                            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
                         Valid.MyReportqry("rptICD9.jasper","report","::[ Data Prosedur ]::",
                             "select * from icd9 where kode like '%"+TCari.getText().trim()+"%' or "+
                             " deskripsi_panjang like '%"+TCari.getText().trim()+"%' or "+

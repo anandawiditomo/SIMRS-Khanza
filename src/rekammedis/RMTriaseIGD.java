@@ -44,7 +44,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariPegawai;
@@ -2318,61 +2317,57 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     try {
                         htmlContent = new StringBuilder();
-                        htmlContent.append(                             
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='12%'><b>Pasien</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='12%'><b>Kunjungan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='18%'><b>Kedatangan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='13%'><b>Keluhan/Anamnesis Singkat</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='10%'><b>Tanda Vital</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='21%'><b>Pemeriksaan</b></td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'><b>Keputusan</b></td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='12%'><b>Pasien</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='12%'><b>Kunjungan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='18%'><b>Kedatangan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='13%'><b>Keluhan/Anamnesis Singkat</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='10%'><b>Tanda Vital</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='21%'><b>Pemeriksaan</b></td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='14%'><b>Keputusan</b></td>").
+                            append("</tr>");
                         
                         for(i=0;i<tabMode.getRowCount();i++){  
-                            htmlContent.append(                             
-                                "<tr class='isi'>"+
-                                    "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                        "<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,0).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,1).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,2).toString()+"</td>"+
-                                            "</tr>"+
-                                        "</table>"+
-                                    "</td>"+
-                                    "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                        "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>Tgl.Kunjungan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,3).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>Cara Masuk</td><td valign='top'>:</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,4).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='34%' valign='top'>Transportasi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+tbTriase.getValueAt(i,5).toString()+"</td>"+
-                                            "</tr>"+
-                                        "</table>"+
-                                    "</td>"+
-                                    "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                        "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='31%' valign='top'>Alasan Kedatangan</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>"+tbTriase.getValueAt(i,6).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='31%' valign='top'>Keterangan</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>"+tbTriase.getValueAt(i,7).toString()+"</td>"+
-                                            "</tr>"+
-                                            "<tr class='isi2'>"+
-                                                "<td width='31%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>"+tbTriase.getValueAt(i,9).toString()+"</td>"+
-                                            "</tr>"+
-                                        "</table>"+
-                                    "</td>"
-                            );
+                            htmlContent.append("<tr class='isi'>").
+                                    append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                        append("<table width='100%' border='0' cellpadding='0' cellspacing='0'align='center'>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>No.Rawat</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,0).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>No.R.M.</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,1).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>Nama Pasien</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,2).toString()).append("</td>").
+                                            append("</tr>").
+                                        append("</table>").
+                                    append("</td>").
+                                    append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                        append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>Tgl.Kunjungan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,3).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>Cara Masuk</td><td valign='top'>:</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,4).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='34%' valign='top'>Transportasi</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(tbTriase.getValueAt(i,5).toString()).append("</td>").
+                                            append("</tr>").
+                                        append("</table>").
+                                    append("</td>").
+                                    append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                        append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='31%' valign='top'>Alasan Kedatangan</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>").append(tbTriase.getValueAt(i,6).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='31%' valign='top'>Keterangan</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>").append(tbTriase.getValueAt(i,7).toString()).append("</td>").
+                                            append("</tr>").
+                                            append("<tr class='isi2'>").
+                                                append("<td width='31%' valign='top'>Macam Kasus</td><td valign='top'>:&nbsp;</td><td width='68%' valign='top'>").append(tbTriase.getValueAt(i,9).toString()).append("</td>").
+                                            append("</tr>").
+                                        append("</table>").
+                                    append("</td>");
                             
                             ps=koneksi.prepareStatement(
                                 "select data_triase_igdprimer.keluhan_utama,data_triase_igdprimer.kebutuhan_khusus,data_triase_igdprimer.catatan,"+
@@ -2384,10 +2379,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                 ps.setString(1,tbTriase.getValueAt(i,0).toString());
                                 rs=ps.executeQuery();
                                 if(rs.next()){
-                                    htmlContent.append(
-                                        "<td valign='top'> Keluhan Utama : "+rs.getString("keluhan_utama")+"<br>Kebutuhan Khusus : "+rs.getString("kebutuhan_khusus")+"</td>"+
-                                        "<td valign='top'> Suhu (C) : "+rs.getString("suhu")+", Respirasi(/menit) : "+rs.getString("pernapasan")+", Tensi : "+rs.getString("tekanan_darah")+", Nadi(/menit) : "+rs.getString("nadi")+", Saturasi O²(%) : "+rs.getString("saturasi_o2")+", Nyeri : "+rs.getString("nyeri")+"</td>"
-                                    );
+                                    htmlContent.append("<td valign='top'> Keluhan Utama : ").append(rs.getString("keluhan_utama")).append("<br>Kebutuhan Khusus : ").append(rs.getString("kebutuhan_khusus")).append("</td>").
+                                        append("<td valign='top'> Suhu (C) : ").append(rs.getString("suhu")).append(", Respirasi(/menit) : ").append(rs.getString("pernapasan")).append(", Tensi : ").append(rs.getString("tekanan_darah")).append(", Nadi(/menit) : ").append(rs.getString("nadi")).append(", Saturasi O²(%) : ").append(rs.getString("saturasi_o2")).append(", Nyeri : ").append(rs.getString("nyeri")).append("</td>");
                                     ps2=koneksi.prepareStatement(
                                         "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "+
                                         "from master_triase_pemeriksaan inner join master_triase_skala1 inner join data_triase_igddetail_skala1 "+
@@ -2398,19 +2391,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps2.setString(1,rs.getString("no_rawat"));
                                         rs2=ps2.executeQuery();
                                         if(rs2.next()){
-                                            htmlContent.append(
-                                                "<td valign='top'>"+
-                                                    "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                            );
+                                            htmlContent.append("<td valign='top'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                             rs2.beforeFirst();
                                             while(rs2.next()){
-                                                htmlContent.append(
-                                                    "<tr class='isi5'>"+
-                                                        "<td width='40%' valign='top'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                                        "<td valign='top'>:&nbsp;</td>"+
-                                                        "<td width='59%' valign='top'>"+
-                                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                                    );
+                                                htmlContent.append("<tr class='isi5'>").
+                                                        append("<td width='40%' valign='top'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                                        append("<td valign='top'>:&nbsp;</td>").
+                                                        append("<td width='59%' valign='top'>").
+                                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                                 ps3=koneksi.prepareStatement(
                                                     "select master_triase_skala1.pengkajian_skala1 from master_triase_skala1 inner join data_triase_igddetail_skala1 "+
                                                     "on master_triase_skala1.kode_skala1=data_triase_igddetail_skala1.kode_skala1 where "+
@@ -2421,11 +2410,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                     ps3.setString(2,rs.getString("no_rawat"));
                                                     rs3=ps3.executeQuery();
                                                     while(rs3.next()){
-                                                        htmlContent.append(                             
-                                                            "<tr class='isi5'>"+
-                                                                "<td border='0' valign='middle' width='100%'>"+rs3.getString("pengkajian_skala1")+"</td>"+
-                                                            "</tr>"
-                                                        );
+                                                        htmlContent.append("<tr class='isi5'>").
+                                                                append("<td border='0' valign='middle' width='100%'>").append(rs3.getString("pengkajian_skala1")).append("</td>").
+                                                            append("</tr>");
                                                     }
                                                 } catch (Exception e) {
                                                     System.out.println("Notif : "+e);
@@ -2437,16 +2424,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                         ps3.close();
                                                     }
                                                 }
-                                                htmlContent.append(
-                                                            "</table>"+
-                                                        "</td>"+
-                                                    "</tr>"
-                                                );
+                                                htmlContent.append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                                             }
-                                            htmlContent.append(
-                                                    "</table>"+
-                                                "</td>"
-                                            );
+                                            htmlContent.append("</table>").
+                                                append("</td>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -2469,19 +2452,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps2.setString(1,rs.getString("no_rawat"));
                                         rs2=ps2.executeQuery();
                                         if(rs2.next()){
-                                            htmlContent.append(
-                                                "<td valign='top'>"+
-                                                    "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                            );
+                                            htmlContent.append("<td valign='top'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                             rs2.beforeFirst();
                                             while(rs2.next()){
-                                                htmlContent.append(
-                                                    "<tr class='isi6'>"+
-                                                        "<td width='40%' valign='top'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                                        "<td valign='top'>:&nbsp;</td>"+
-                                                        "<td width='59%' valign='top'>"+
-                                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                                    );
+                                                htmlContent.append("<tr class='isi6'>").
+                                                        append("<td width='40%' valign='top'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                                        append("<td valign='top'>:&nbsp;</td>").
+                                                        append("<td width='59%' valign='top'>").
+                                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                                 ps3=koneksi.prepareStatement(
                                                     "select master_triase_skala2.pengkajian_skala2 from master_triase_skala2 inner join data_triase_igddetail_skala2 "+
                                                     "on master_triase_skala2.kode_skala2=data_triase_igddetail_skala2.kode_skala2 where "+
@@ -2492,11 +2471,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                     ps3.setString(2,rs.getString("no_rawat"));
                                                     rs3=ps3.executeQuery();
                                                     while(rs3.next()){
-                                                        htmlContent.append(                             
-                                                            "<tr class='isi6'>"+
-                                                                "<td border='0' valign='middle' width='100%'>"+rs3.getString("pengkajian_skala2")+"</td>"+
-                                                            "</tr>"
-                                                        );
+                                                        htmlContent.append("<tr class='isi6'>").
+                                                                append("<td border='0' valign='middle' width='100%'>").append(rs3.getString("pengkajian_skala2")).append("</td>").
+                                                            append("</tr>");
                                                     }
                                                 } catch (Exception e) {
                                                     System.out.println("Notif : "+e);
@@ -2508,16 +2485,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                         ps3.close();
                                                     }
                                                 }
-                                                htmlContent.append(
-                                                            "</table>"+
-                                                        "</td>"+
-                                                    "</tr>"
-                                                );
+                                                htmlContent.append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                                             }
-                                            htmlContent.append(
-                                                    "</table>"+
-                                                "</td>"
-                                            );
+                                            htmlContent.append("</table>").
+                                                append("</td>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -2529,24 +2502,22 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps2.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                        "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Keputusan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>Zona Merah "+rs.getString("plan")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Tanggal & Jam</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("tanggaltriase")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Catatan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("catatan")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
-                                                "</tr>"+
-                                            "</table>"+
-                                        "</td>"
-                                    );
+                                    htmlContent.append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Keputusan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>Zona Merah ").append(rs.getString("plan")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Tanggal & Jam</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tanggaltriase")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Catatan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("catatan")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nik")).append(" ").append(Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))).append("</td>").
+                                                append("</tr>").
+                                            append("</table>").
+                                        append("</td>");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
@@ -2569,10 +2540,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                 ps.setString(1,tbTriase.getValueAt(i,0).toString());
                                 rs=ps.executeQuery();
                                 if(rs.next()){
-                                    htmlContent.append(
-                                        "<td valign='top'> Anamnesa Singkat : "+rs.getString("anamnesa_singkat")+"</td>"+
-                                        "<td valign='top'> Suhu (C) : "+rs.getString("suhu")+", Respirasi(/menit) : "+rs.getString("pernapasan")+", Tensi : "+rs.getString("tekanan_darah")+", Nadi(/menit) : "+rs.getString("nadi")+", Saturasi O²(%) : "+rs.getString("saturasi_o2")+", Nyeri : "+rs.getString("nyeri")+"</td>"
-                                    );
+                                    htmlContent.append("<td valign='top'> Anamnesa Singkat : ").append(rs.getString("anamnesa_singkat")).append("</td>").
+                                        append("<td valign='top'> Suhu (C) : ").append(rs.getString("suhu")).append(", Respirasi(/menit) : ").append(rs.getString("pernapasan")).append(", Tensi : ").append(rs.getString("tekanan_darah")).append(", Nadi(/menit) : ").append(rs.getString("nadi")).append(", Saturasi O²(%) : ").append(rs.getString("saturasi_o2")).append(", Nyeri : ").append(rs.getString("nyeri")).append("</td>");
                                     ps2=koneksi.prepareStatement(
                                         "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "+
                                         "from master_triase_pemeriksaan inner join master_triase_skala3 inner join data_triase_igddetail_skala3 "+
@@ -2583,19 +2552,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps2.setString(1,rs.getString("no_rawat"));
                                         rs2=ps2.executeQuery();
                                         if(rs2.next()){
-                                            htmlContent.append(
-                                                "<td valign='top'>"+
-                                                    "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                            );
+                                            htmlContent.append("<td valign='top'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                             rs2.beforeFirst();
                                             while(rs2.next()){
-                                                htmlContent.append(
-                                                    "<tr class='isi7'>"+
-                                                        "<td width='40%' valign='top'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                                        "<td valign='top'>:&nbsp;</td>"+
-                                                        "<td width='59%' valign='top'>"+
-                                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                                    );
+                                                htmlContent.append("<tr class='isi7'>").
+                                                        append("<td width='40%' valign='top'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                                        append("<td valign='top'>:&nbsp;</td>").
+                                                        append("<td width='59%' valign='top'>").
+                                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                                 ps3=koneksi.prepareStatement(
                                                     "select master_triase_skala3.pengkajian_skala3 from master_triase_skala3 inner join data_triase_igddetail_skala3 "+
                                                     "on master_triase_skala3.kode_skala3=data_triase_igddetail_skala3.kode_skala3 where "+
@@ -2606,11 +2571,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                     ps3.setString(2,rs.getString("no_rawat"));
                                                     rs3=ps3.executeQuery();
                                                     while(rs3.next()){
-                                                        htmlContent.append(                             
-                                                            "<tr class='isi7'>"+
-                                                                "<td border='0' valign='middle' width='100%'>"+rs3.getString("pengkajian_skala3")+"</td>"+
-                                                            "</tr>"
-                                                        );
+                                                        htmlContent.append("<tr class='isi7'>").
+                                                                append("<td border='0' valign='middle' width='100%'>").append(rs3.getString("pengkajian_skala3")).append("</td>").
+                                                            append("</tr>");
                                                     }
                                                 } catch (Exception e) {
                                                     System.out.println("Notif : "+e);
@@ -2622,16 +2585,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                         ps3.close();
                                                     }
                                                 }
-                                                htmlContent.append(
-                                                            "</table>"+
-                                                        "</td>"+
-                                                    "</tr>"
-                                                );
+                                                htmlContent.append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                                             }
-                                            htmlContent.append(
-                                                    "</table>"+
-                                                "</td>"
-                                            );
+                                            htmlContent.append("</table>").
+                                                append("</td>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -2654,19 +2613,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps2.setString(1,rs.getString("no_rawat"));
                                         rs2=ps2.executeQuery();
                                         if(rs2.next()){
-                                            htmlContent.append(
-                                                "<td valign='top'>"+
-                                                    "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                            );
+                                            htmlContent.append("<td valign='top'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                             rs2.beforeFirst();
                                             while(rs2.next()){
-                                                htmlContent.append(
-                                                    "<tr class='isi8'>"+
-                                                        "<td width='40%' valign='top'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                                        "<td valign='top'>:&nbsp;</td>"+
-                                                        "<td width='59%' valign='top'>"+
-                                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                                    );
+                                                htmlContent.append("<tr class='isi8'>").
+                                                        append("<td width='40%' valign='top'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                                        append("<td valign='top'>:&nbsp;</td>").
+                                                        append("<td width='59%' valign='top'>").
+                                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                                 ps3=koneksi.prepareStatement(
                                                     "select master_triase_skala4.pengkajian_skala4 from master_triase_skala4 inner join data_triase_igddetail_skala4 "+
                                                     "on master_triase_skala4.kode_skala4=data_triase_igddetail_skala4.kode_skala4 where "+
@@ -2677,11 +2632,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                     ps3.setString(2,rs.getString("no_rawat"));
                                                     rs3=ps3.executeQuery();
                                                     while(rs3.next()){
-                                                        htmlContent.append(                             
-                                                            "<tr class='isi8'>"+
-                                                                "<td border='0' valign='middle' width='100%'>"+rs3.getString("pengkajian_skala4")+"</td>"+
-                                                            "</tr>"
-                                                        );
+                                                        htmlContent.append("<tr class='isi8'>").
+                                                                append("<td border='0' valign='middle' width='100%'>").append(rs3.getString("pengkajian_skala4")).append("</td>").
+                                                            append("</tr>");
                                                     }
                                                 } catch (Exception e) {
                                                     System.out.println("Notif : "+e);
@@ -2693,16 +2646,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                         ps3.close();
                                                     }
                                                 }
-                                                htmlContent.append(
-                                                            "</table>"+
-                                                        "</td>"+
-                                                    "</tr>"
-                                                );
+                                                htmlContent.append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                                             }
-                                            htmlContent.append(
-                                                    "</table>"+
-                                                "</td>"
-                                            );
+                                            htmlContent.append("</table>").
+                                                append("</td>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -2725,19 +2674,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps2.setString(1,rs.getString("no_rawat"));
                                         rs2=ps2.executeQuery();
                                         if(rs2.next()){
-                                            htmlContent.append(
-                                                "<td valign='top'>"+
-                                                    "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                            );
+                                            htmlContent.append("<td valign='top'>").
+                                                    append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                             rs2.beforeFirst();
                                             while(rs2.next()){
-                                                htmlContent.append(
-                                                    "<tr class='isi9'>"+
-                                                        "<td width='40%' valign='top'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                                        "<td valign='top'>:&nbsp;</td>"+
-                                                        "<td width='59%' valign='top'>"+
-                                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"
-                                                    );
+                                                htmlContent.append("<tr class='isi9'>").
+                                                        append("<td width='40%' valign='top'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                                        append("<td valign='top'>:&nbsp;</td>").
+                                                        append("<td width='59%' valign='top'>").
+                                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>");
                                                 ps3=koneksi.prepareStatement(
                                                     "select master_triase_skala5.pengkajian_skala5 from master_triase_skala5 inner join data_triase_igddetail_skala5 "+
                                                     "on master_triase_skala5.kode_skala5=data_triase_igddetail_skala5.kode_skala5 where "+
@@ -2748,11 +2693,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                     ps3.setString(2,rs.getString("no_rawat"));
                                                     rs3=ps3.executeQuery();
                                                     while(rs3.next()){
-                                                        htmlContent.append(                             
-                                                            "<tr class='isi9'>"+
-                                                                "<td border='0' valign='middle' width='100%'>"+rs3.getString("pengkajian_skala5")+"</td>"+
-                                                            "</tr>"
-                                                        );
+                                                        htmlContent.append("<tr class='isi9'>").
+                                                                append("<td border='0' valign='middle' width='100%'>").append(rs3.getString("pengkajian_skala5")).append("</td>").
+                                                            append("</tr>");
                                                     }
                                                 } catch (Exception e) {
                                                     System.out.println("Notif : "+e);
@@ -2764,16 +2707,12 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                                         ps3.close();
                                                     }
                                                 }
-                                                htmlContent.append(
-                                                            "</table>"+
-                                                        "</td>"+
-                                                    "</tr>"
-                                                );
+                                                htmlContent.append("</table>").
+                                                        append("</td>").
+                                                    append("</tr>");
                                             }
-                                            htmlContent.append(
-                                                    "</table>"+
-                                                "</td>"
-                                            );
+                                            htmlContent.append("</table>").
+                                                append("</td>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -2785,24 +2724,22 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps2.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                        "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                            "<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Keputusan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("plan")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Tanggal & Jam</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("tanggaltriase")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Catatan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("catatan")+"</td>"+
-                                                "</tr>"+
-                                                "<tr class='isi2'>"+
-                                                    "<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
-                                                "</tr>"+
-                                            "</table>"+
-                                        "</td>"
-                                    );
+                                    htmlContent.append("<td valign='top' cellpadding='0' cellspacing='0'>").
+                                            append("<table width='100%' border='0' cellpadding='0' cellspacing='0' align='center'>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Keputusan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("plan")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Tanggal & Jam</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("tanggaltriase")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Catatan</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("catatan")).append("</td>").
+                                                append("</tr>").
+                                                append("<tr class='isi2'>").
+                                                    append("<td width='34%' valign='top'>Dokter/Petugas</td><td valign='top'>:&nbsp;</td><td width='65%' valign='top'>").append(rs.getString("nik")).append(" ").append(Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))).append("</td>").
+                                                append("</tr>").
+                                            append("</table>").
+                                        append("</td>");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notif : "+e);
@@ -2844,9 +2781,18 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                         );
                         bg.close();
 
-                        File f = new File("DataTriaseIGD.html");            
-                        BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
-                        bw.write(LoadHTML2.getText().replaceAll("<head>","<head>"+
+                        File f;
+                        BufferedWriter bw;
+
+                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                        if(pilihan==null){
+                            pilihan="";
+                        }
+                        switch (pilihan) {
+                            case "Laporan 1 (HTML)":
+                                f = new File("DataTriaseIGD.html");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML2.getText().replaceAll("<head>","<head>"+
                                     "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                                     "<table width='1400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
                                         "<tr class='isi2'>"+
@@ -2859,8 +2805,57 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                        "</tr>"+
                                     "</table>")
                         );
-                        bw.close();                         
-                        Desktop.getDesktop().browse(f.toURI());
+                                bw.close();
+                                Desktop.getDesktop().browse(f.toURI());
+                                break;
+                            case "Laporan 2 (WPS)":
+                                f = new File("DataTriaseIGD.wps");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML2.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA TRIASE IGD<br><br></font>"+        
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 3 (Excel)":
+                                f = new File("DataTriaseIGD.xls");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML2.getText().replaceAll("<head>","<head>"+
+                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
+                                    "<table width='1400px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                        "<tr class='isi2'>"+
+                                            "<td valign='top' align='center'>"+
+                                                "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
+                                                akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
+                                                akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
+                                                "<font size='2' face='Tahoma'>DATA TRIASE IGD<br><br></font>"+        
+                                            "</td>"+
+                                       "</tr>"+
+                                    "</table>")
+                        );
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            case "Laporan 4 (CSV)":
+                                f = new File("DataTriaseIGD.csv");
+                                bw = new BufferedWriter(new FileWriter(f));
+                                bw.write(LoadHTML2.getText().replaceAll("\\s+"," ").replaceAll("\\s*</td>\\s*<td[^>]*>\\s*","\";\"").replaceAll("\\s*<tr[^>]*>\\s*<td[^>]*>\\s*","\"").replaceAll("\\s*</td>\\s*</tr>","\"\n").replaceAll("<br>"," ").replaceAll("<[^>]*>","").replaceAll("&nbsp;|&#160;"," ").replaceAll("&lt;","<").replaceAll("&gt;",">").replaceAll("&quot;","\"\"").replaceAll("&amp;","&").trim());
+                                bw.close();
+                                Valid.panggilUrl2(f.toString());
+                                break;
+                            default:
+                                break;
+                        }
                     } catch (Exception e) {
                         System.out.println("Notifikasi : "+e);
                     }
@@ -5180,24 +5175,22 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     if(rs.next()){
                         kodepetugas=rs.getString("nik");
                         htmlContent = new StringBuilder();
-                        htmlContent.append(    
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35%'>Keterangan</td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65%'>Triase Primer</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Keluhan Utama</td>"+
-                                "<td valign='middle'>"+rs.getString("keluhan_utama").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Tanda Vital</td>"+
-                                "<td valign='middle'>Suhu (C) : "+rs.getString("suhu")+", Nyeri : "+rs.getString("nyeri")+", Tensi : "+rs.getString("tekanan_darah")+", Nadi(/menit) : "+rs.getString("nadi")+", Saturasi O²(%) : "+rs.getString("saturasi_o2")+", Respirasi(/menit) : "+rs.getString("pernapasan")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Kebutuhan Khusus</td>"+
-                                "<td valign='middle'>"+rs.getString("kebutuhan_khusus")+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='35%'>Keterangan</td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='65%'>Triase Primer</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Keluhan Utama</td>").
+                                append("<td valign='middle'>").append(rs.getString("keluhan_utama").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Tanda Vital</td>").
+                                append("<td valign='middle'>Suhu (C) : ").append(rs.getString("suhu")).append(", Nyeri : ").append(rs.getString("nyeri")).append(", Tensi : ").append(rs.getString("tekanan_darah")).append(", Nadi(/menit) : ").append(rs.getString("nadi")).append(", Saturasi O²(%) : ").append(rs.getString("saturasi_o2")).append(", Respirasi(/menit) : ").append(rs.getString("pernapasan")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Kebutuhan Khusus</td>").
+                                append("<td valign='middle'>").append(rs.getString("kebutuhan_khusus")).append("</td>").
+                            append("</tr>");
                         
                         ps2=koneksi.prepareStatement(
                                 "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "+
@@ -5209,19 +5202,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps2.setString(1,rs.getString("no_rawat"));
                             rs2=ps2.executeQuery();
                             if(rs2.next()){
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>"+
-                                        "<td valign='middle' bgcolor='#AA0000' color='ffffff' align='center'>Immediate/Segera</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").
+                                        append("<td valign='middle' bgcolor='#AA0000' color='ffffff' align='center'>Immediate/Segera</td>").
+                                    append("</tr>");
                                 rs2.beforeFirst();
                                 while(rs2.next()){
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='middle'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                            "<td valign='middle' bgcolor='#AA0000' color='ffffff'>"+
-                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#AA0000' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                                     ps3=koneksi.prepareStatement(
                                             "select master_triase_skala1.pengkajian_skala1 from master_triase_skala1 inner join data_triase_igddetail_skala1 "+
                                             "on master_triase_skala1.kode_skala1=data_triase_igddetail_skala1.kode_skala1 where "+
@@ -5232,11 +5222,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps3.setString(2,rs.getString("no_rawat"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            htmlContent.append(                             
-                                                "<tr class='isi'>"+
-                                                    "<td border='0' valign='middle' bgcolor='#AA0000' color='ffffff' width='100%'>"+rs3.getString("pengkajian_skala1")+"</td>"+
-                                                "</tr>"
-                                            );
+                                            htmlContent.append("<tr class='isi'>").
+                                                    append("<td border='0' valign='middle' bgcolor='#AA0000' color='ffffff' width='100%'>").append(rs3.getString("pengkajian_skala1")).append("</td>").
+                                                append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -5248,11 +5236,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps3.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                                "</table>"+
-                                            "</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                 }
                                 keputusan="#AA0000";
                             }
@@ -5277,19 +5263,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps2.setString(1,rs.getString("no_rawat"));
                             rs2=ps2.executeQuery();
                             if(rs2.next()){
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>"+
-                                        "<td valign='middle' bgcolor='#FF0000' color='ffffff' align='center'>Emergensi</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").
+                                        append("<td valign='middle' bgcolor='#FF0000' color='ffffff' align='center'>Emergensi</td>").
+                                    append("</tr>");
                                 rs2.beforeFirst();
                                 while(rs2.next()){
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='middle'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                            "<td valign='middle' bgcolor='#FF0000' color='ffffff'>"+
-                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#FF0000' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                                     ps3=koneksi.prepareStatement(
                                             "select master_triase_skala2.pengkajian_skala2 from master_triase_skala2 inner join data_triase_igddetail_skala2 "+
                                             "on master_triase_skala2.kode_skala2=data_triase_igddetail_skala2.kode_skala2 where "+
@@ -5300,11 +5283,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps3.setString(2,rs.getString("no_rawat"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            htmlContent.append(                             
-                                                "<tr class='isi'>"+
-                                                    "<td border='0' valign='middle' bgcolor='#FF0000' color='ffffff' width='100%'>"+rs3.getString("pengkajian_skala2")+"</td>"+
-                                                "</tr>"
-                                            );
+                                            htmlContent.append("<tr class='isi'>").
+                                                    append("<td border='0' valign='middle' bgcolor='#FF0000' color='ffffff' width='100%'>").append(rs3.getString("pengkajian_skala2")).append("</td>").
+                                                append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -5316,11 +5297,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps3.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                                "</table>"+
-                                            "</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                 }
                                 keputusan="#FF0000";
                             }
@@ -5335,28 +5314,26 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             }
                         }
                         
-                        htmlContent.append(    
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Plan/Keputusan</td>"+
-                                "<td valign='middle' bgcolor='"+keputusan+"' color='ffffff'>Zona Merah "+rs.getString("plan")+"</td>"+
-                            "</tr>"+                       
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>&nbsp;</td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center'>Dokter/Petugas Triase</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Tanggal & Jam</td>"+
-                                "<td valign='middle'>"+rs.getString("tanggaltriase")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Catatan</td>"+
-                                "<td valign='middle'>"+rs.getString("catatan")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Nama Dokter/Petugas</td>"+
-                                "<td valign='middle'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle'>Plan/Keputusan</td>").
+                                append("<td valign='middle' bgcolor='").append(keputusan).append("' color='ffffff'>Zona Merah ").append(rs.getString("plan")).append("</td>").
+                            append("</tr>").                       
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>&nbsp;</td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Dokter/Petugas Triase</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Tanggal & Jam</td>").
+                                append("<td valign='middle'>").append(rs.getString("tanggaltriase")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Catatan</td>").
+                                append("<td valign='middle'>").append(rs.getString("catatan")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Nama Dokter/Petugas</td>").
+                                append("<td valign='middle'>").append(rs.getString("nik")).append(" ").append(Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))).append("</td>").
+                            append("</tr>");
                         
                         LoadHTML.setText(
                             "<html>"+
@@ -5389,20 +5366,18 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     if(rs.next()){
                         kodepetugas=rs.getString("nik");
                         htmlContent = new StringBuilder();
-                        htmlContent.append(    
-                            "<tr class='isi'>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='35%'>Keterangan</td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center' width='65%'>Triase Sekunder</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Anamnesa Singkat</td>"+
-                                "<td valign='middle'>"+rs.getString("anamnesa_singkat").replaceAll("(\r\n|\r|\n|\n\r)","<br>")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Tanda Vital</td>"+
-                                "<td valign='middle'>Suhu (C) : "+rs.getString("suhu")+", Nyeri : "+rs.getString("nyeri")+", Tensi : "+rs.getString("tekanan_darah")+", Nadi(/menit) : "+rs.getString("nadi")+", Saturasi O²(%) : "+rs.getString("saturasi_o2")+", Respirasi(/menit) : "+rs.getString("pernapasan")+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='35%'>Keterangan</td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center' width='65%'>Triase Sekunder</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Anamnesa Singkat</td>").
+                                append("<td valign='middle'>").append(rs.getString("anamnesa_singkat").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Tanda Vital</td>").
+                                append("<td valign='middle'>Suhu (C) : ").append(rs.getString("suhu")).append(", Nyeri : ").append(rs.getString("nyeri")).append(", Tensi : ").append(rs.getString("tekanan_darah")).append(", Nadi(/menit) : ").append(rs.getString("nadi")).append(", Saturasi O²(%) : ").append(rs.getString("saturasi_o2")).append(", Respirasi(/menit) : ").append(rs.getString("pernapasan")).append("</td>").
+                            append("</tr>");
                         
                         ps2=koneksi.prepareStatement(
                                 "select master_triase_pemeriksaan.kode_pemeriksaan,master_triase_pemeriksaan.nama_pemeriksaan "+
@@ -5414,19 +5389,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps2.setString(1,rs.getString("no_rawat"));
                             rs2=ps2.executeQuery();
                             if(rs2.next()){
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>"+
-                                        "<td valign='middle' bgcolor='#C8C800' color='ffffff' align='center'>Urgensi</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").
+                                        append("<td valign='middle' bgcolor='#C8C800' color='ffffff' align='center'>Urgensi</td>").
+                                    append("</tr>");
                                 rs2.beforeFirst();
                                 while(rs2.next()){
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='middle'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                            "<td valign='middle' bgcolor='#C8C800' color='ffffff'>"+
-                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#C8C800' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                                     ps3=koneksi.prepareStatement(
                                             "select master_triase_skala3.pengkajian_skala3 from master_triase_skala3 inner join data_triase_igddetail_skala3 "+
                                             "on master_triase_skala3.kode_skala3=data_triase_igddetail_skala3.kode_skala3 where "+
@@ -5437,11 +5409,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps3.setString(2,rs.getString("no_rawat"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            htmlContent.append(                             
-                                                "<tr class='isi'>"+
-                                                    "<td border='0' valign='middle' bgcolor='#C8C800' color='ffffff' width='100%'>"+rs3.getString("pengkajian_skala3")+"</td>"+
-                                                "</tr>"
-                                            );
+                                            htmlContent.append("<tr class='isi'>").
+                                                    append("<td border='0' valign='middle' bgcolor='#C8C800' color='ffffff' width='100%'>").append(rs3.getString("pengkajian_skala3")).append("</td>").
+                                                append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -5453,11 +5423,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps3.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                                "</table>"+
-                                            "</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                 }
                                 keputusan="#C8C800";
                             }
@@ -5482,19 +5450,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps2.setString(1,rs.getString("no_rawat"));
                             rs2=ps2.executeQuery();
                             if(rs2.next()){
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>"+
-                                        "<td valign='middle' bgcolor='#00AA00' color='ffffff' align='center'>Semi Urgensi/Urgensi Rendah</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").
+                                        append("<td valign='middle' bgcolor='#00AA00' color='ffffff' align='center'>Semi Urgensi/Urgensi Rendah</td>").
+                                    append("</tr>");
                                 rs2.beforeFirst();
                                 while(rs2.next()){
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='middle'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                            "<td valign='middle' bgcolor='#00AA00' color='ffffff'>"+
-                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#00AA00' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                                     ps3=koneksi.prepareStatement(
                                             "select master_triase_skala4.pengkajian_skala4 from master_triase_skala4 inner join data_triase_igddetail_skala4 "+
                                             "on master_triase_skala4.kode_skala4=data_triase_igddetail_skala4.kode_skala4 where "+
@@ -5505,11 +5470,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps3.setString(2,rs.getString("no_rawat"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            htmlContent.append(                             
-                                                "<tr class='isi'>"+
-                                                    "<td border='0' valign='middle' bgcolor='#00AA00' color='ffffff' width='100%'>"+rs3.getString("pengkajian_skala4")+"</td>"+
-                                                "</tr>"
-                                            );
+                                            htmlContent.append("<tr class='isi'>").
+                                                    append("<td border='0' valign='middle' bgcolor='#00AA00' color='ffffff' width='100%'>").append(rs3.getString("pengkajian_skala4")).append("</td>").
+                                                append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -5521,11 +5484,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps3.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                                "</table>"+
-                                            "</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                 }
                                 keputusan="#00AA00";
                             }
@@ -5550,19 +5511,16 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             ps2.setString(1,rs.getString("no_rawat"));
                             rs2=ps2.executeQuery();
                             if(rs2.next()){
-                                htmlContent.append(                             
-                                    "<tr class='isi'>"+
-                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>"+
-                                        "<td valign='middle' bgcolor='#969696' color='ffffff' align='center'>Non Urgensi</td>"+
-                                    "</tr>");
+                                htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Pemeriksaan</td>").
+                                        append("<td valign='middle' bgcolor='#969696' color='ffffff' align='center'>Non Urgensi</td>").
+                                    append("</tr>");
                                 rs2.beforeFirst();
                                 while(rs2.next()){
-                                    htmlContent.append(                             
-                                        "<tr class='isi'>"+
-                                            "<td valign='middle'>"+rs2.getString("nama_pemeriksaan")+"</td>"+
-                                            "<td valign='middle' bgcolor='#969696' color='ffffff'>"+
-                                                "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>"
-                                    );
+                                    htmlContent.append("<tr class='isi'>").
+                                            append("<td valign='middle'>").append(rs2.getString("nama_pemeriksaan")).append("</td>").
+                                            append("<td valign='middle' bgcolor='#969696' color='ffffff'>").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0'>");
                                     ps3=koneksi.prepareStatement(
                                             "select master_triase_skala5.pengkajian_skala5 from master_triase_skala5 inner join data_triase_igddetail_skala5 "+
                                             "on master_triase_skala5.kode_skala5=data_triase_igddetail_skala5.kode_skala5 where "+
@@ -5573,11 +5531,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                         ps3.setString(2,rs.getString("no_rawat"));
                                         rs3=ps3.executeQuery();
                                         while(rs3.next()){
-                                            htmlContent.append(                             
-                                                "<tr class='isi'>"+
-                                                    "<td border='0' valign='middle' bgcolor='#969696' color='ffffff' width='100%'>"+rs3.getString("pengkajian_skala5")+"</td>"+
-                                                "</tr>"
-                                            );
+                                            htmlContent.append("<tr class='isi'>").
+                                                    append("<td border='0' valign='middle' bgcolor='#969696' color='ffffff' width='100%'>").append(rs3.getString("pengkajian_skala5")).append("</td>").
+                                                append("</tr>");
                                         }
                                     } catch (Exception e) {
                                         System.out.println("Notif : "+e);
@@ -5589,11 +5545,9 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                                             ps3.close();
                                         }
                                     }
-                                    htmlContent.append(
-                                                "</table>"+
-                                            "</td>"+
-                                        "</tr>"
-                                    );
+                                    htmlContent.append("</table>").
+                                            append("</td>").
+                                        append("</tr>");
                                 }
                                 keputusan="#969696";
                             }
@@ -5608,30 +5562,26 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                             }
                         }
                         
-                        htmlContent.append(    
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Plan/Keputusan</td>"+
-                                "<td valign='middle' bgcolor='"+keputusan+"' color='ffffff'>"+rs.getString("plan")+"</td>"+
-                            "</tr>"
-                        );
-                        htmlContent.append(                             
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>&nbsp;</td>"+
-                                "<td valign='middle' bgcolor='#FFFAF8' align='center'>Dokter/Petugas Triase</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Tanggal & Jam</td>"+
-                                "<td valign='middle'>"+rs.getString("tanggaltriase")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Catatan</td>"+
-                                "<td valign='middle'>"+rs.getString("catatan")+"</td>"+
-                            "</tr>"+
-                            "<tr class='isi'>"+
-                                "<td valign='middle'>Nama Dokter/Petugas</td>"+
-                                "<td valign='middle'>"+rs.getString("nik")+" "+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))+"</td>"+
-                            "</tr>"
-                        );
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle'>Plan/Keputusan</td>").
+                                append("<td valign='middle' bgcolor='").append(keputusan).append("' color='ffffff'>").append(rs.getString("plan")).append("</td>").
+                            append("</tr>");
+                        htmlContent.append("<tr class='isi'>").
+                                append("<td valign='middle'>&nbsp;</td>").
+                                append("<td valign='middle' bgcolor='#FFFAF8' align='center'>Dokter/Petugas Triase</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Tanggal & Jam</td>").
+                                append("<td valign='middle'>").append(rs.getString("tanggaltriase")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Catatan</td>").
+                                append("<td valign='middle'>").append(rs.getString("catatan")).append("</td>").
+                            append("</tr>").
+                            append("<tr class='isi'>").
+                                append("<td valign='middle'>Nama Dokter/Petugas</td>").
+                                append("<td valign='middle'>").append(rs.getString("nik")).append(" ").append(Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",rs.getString("nik"))).append("</td>").
+                            append("</tr>");
                         
                         LoadHTML.setText(
                             "<html>"+
